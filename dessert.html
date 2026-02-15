@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Dessert</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Safe area for iPhone notch */
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="min-h-screen bg-gradient-to-b from-purple-50 to-white p-4 pb-8">
+      <div class="mx-auto max-w-4xl">
+        <h1 class="mb-6 text-center text-3xl font-bold sm:text-4xl">Which dessert we eatin cuh</h1>
+
+        <div class="grid grid-cols-2 gap-4 sm:gap-6">
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/gelato.jpg" alt="Gelato" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="dessert" value="gelato" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Gelato</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/yochi.webp" alt="Yochi" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="dessert" value="yochi" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Yochi</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/alc.jpeg" alt="Alcohol" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="dessert" value="alc" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Alcohol</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/tiramisu.jpeg" alt="Tiramisu" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="dessert" value="tiramisu" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Tiramisu</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/IMG_5803.jpeg" alt="Me" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="dessert" value="me" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Me</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center sm:mt-8">
+          <button
+            id="continueButton"
+            onclick="submitAndContinue()"
+            class="w-full rounded-lg bg-purple-500 px-6 py-3 font-bold text-white transition hover:bg-purple-700 sm:w-auto sm:px-8"
+          >
+            Continue UwU
+          </button>
+        </div>
+      </div>
+    </div>
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    // Load saved dessert selections on page load
+    const savedDessert = JSON.parse(localStorage.getItem('selectedDessert') || '[]');
+    savedDessert.forEach(dessertValue => {
+      const checkbox = document.querySelector(`input[name="dessert"][value="${dessertValue}"]`);
+      if (checkbox) checkbox.checked = true;
+    });
+
+    // Save dessert selections whenever any checkbox changes
+    document.querySelectorAll('input[name="dessert"]').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        try {
+          const selected = Array.from(document.querySelectorAll('input[name="dessert"]:checked'))
+            .map(cb => cb.value);
+          localStorage.setItem('selectedDessert', JSON.stringify(selected));
+        } catch (error) {
+          console.error('Failed to save dessert selection:', error);
+        }
+      });
+    });
+  } catch (error) {
+    console.error('Dessert localStorage error:', error);
+  }
+});
+</script>
+<script>
+  // CONFIGURATION: Replace these with your actual values
+  const BOT_TOKEN = '8402474823:AAGVb--tz-PeSnthuChvFDbWZfQ8oeRje4M';
+  const CHAT_ID = '298209534';
+
+  function getSelectedDesserts() {
+    return Array.from(document.querySelectorAll('input[name="dessert"]:checked'))
+      .map(cb => cb.nextElementSibling.textContent.trim());
+  }
+
+  function submitAndContinue() {
+    const button = document.getElementById('continueButton');
+
+    // Guard clause for null button
+    if (!button) {
+      console.error('Continue button not found');
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Sending...';
+
+    try {
+      // Get all selections from localStorage with error handling
+      const date = localStorage.getItem('selectedDate') || 'Not selected';
+      let food = [];
+      let dessert = [];
+
+      try {
+        food = JSON.parse(localStorage.getItem('selectedFood') || '[]');
+      } catch (e) {
+        console.error('Error parsing food selections:', e);
+        food = [];
+      }
+
+      dessert = getSelectedDesserts();
+
+      // Format message
+      const message = `🌹 Valentine's Choices! 🌹
+
+📅 Date: ${date}
+🍽️ Food: ${food.join(', ') || 'None'}
+🍰 Dessert: ${dessert.join(', ') || 'None'}`;
+
+      // Send to Telegram
+      fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: message
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.ok) {
+          console.log('Sent to Telegram successfully');
+
+          // Clear localStorage after successful send
+          try {
+            localStorage.removeItem('selectedDate');
+            localStorage.removeItem('selectedFood');
+            localStorage.removeItem('selectedDessert');
+          } catch (e) {
+            console.error('Error clearing localStorage:', e);
+          }
+
+          // Only navigate on success
+          window.location.href = 'lastpage.html';
+        } else {
+          console.error('Telegram error:', data);
+          // Re-enable button on error so user can retry
+          button.disabled = false;
+          button.textContent = 'Failed - Try Again';
+        }
+      })
+      .catch(error => {
+        console.error('Network error:', error);
+        // Re-enable button on error so user can retry
+        button.disabled = false;
+        button.textContent = 'Failed - Try Again';
+      });
+    } catch (error) {
+      console.error('Unexpected error:', error);
+      button.disabled = false;
+      button.textContent = 'Failed - Try Again';
+    }
+  }
+</script>
+  </body>
+</html>

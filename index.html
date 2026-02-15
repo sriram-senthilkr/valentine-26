@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Will you be my Valentine?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Safe area for iPhone notch */
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex min-h-screen flex-col items-center justify-center px-4 pb-safe">
+      <img
+        class="h-[180px] w-[180px] sm:h-[200px] sm:w-[200px]"
+        src="https://gifdb.com/images/high/cute-love-bear-roses-ou7zho5oosxnpo6k.gif"
+        alt="Cute bear"
+      />
+      <h1 class="my-4 text-center text-3xl font-bold sm:text-4xl">Will you be my Valentine?</h1>
+      <div class="flex items-center gap-4">
+        <button
+          id="yesButton"
+          class="rounded bg-green-500 px-4 py-2 font-bold text-white hover:bg-green-700"
+          style="font-size: 16px"
+          onclick="location.href='thankyou.html'"
+        >
+          Yes
+        </button>
+        <button
+          id="noButton"
+          class="rounded bg-red-500 px-4 py-2 font-bold text-white hover:bg-red-700"
+        >
+          No
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const phrases = [
+        "No",
+        "Are you sure?",
+        "What if I asked really nicely?",
+        "Pretty please",
+        "With a yochi w pistachio sauce on top",
+        "What about a strawberry matcha?",
+        "PLEASE eruma.",
+        "But :*(",
+        "I am going to die",
+        "Yep im dead",
+        "please babe",
+        ":((((",
+        "PRETTY PLEASE",
+        "peppercorn malaaa?",
+        "No :(",
+      ];
+
+      let noCount = 0;
+      const yesButton = document.getElementById("yesButton");
+      const noButton = document.getElementById("noButton");
+
+      noButton.addEventListener("click", function () {
+        noCount++;
+        const phraseIndex = Math.min(noCount, phrases.length - 1);
+        noButton.textContent = phrases[phraseIndex];
+        yesButton.style.fontSize = noCount * 20 + 16 + "px";
+      });
+    </script>
+  </body>
+</html>

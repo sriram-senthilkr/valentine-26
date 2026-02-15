@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Yay!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Safe area for iPhone notch */
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex min-h-screen flex-col items-center justify-center px-4 pb-safe">
+      <img
+        src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif"
+        alt="Celebration"
+        class="w-[280px] max-w-full sm:w-[350px]"
+      />
+      <div class="my-4 text-center text-3xl font-bold sm:text-4xl">WOOOOOO!!! I love you pookie!! ;))</div>
+      <button
+        class="mt-8 rounded-lg bg-purple-500 px-6 py-3 font-bold text-white hover:bg-purple-700"
+        onclick="location.href='date.html'"
+      >
+        Continue
+      </button>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Date</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Safe area for iPhone notch */
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex min-h-screen flex-col items-center justify-center px-4 pb-safe">
+      <h1 class="mb-8 text-center text-3xl font-bold sm:text-4xl">Are you free on...</h1>
+      <form class="flex w-full max-w-md flex-col items-center" onsubmit="event.preventDefault(); window.location.href='food.html'">
+        <label class="mb-4 text-center text-xl">Which day: (select a date cutie..)</label>
+        <input
+          type="date"
+          class="mb-6 w-full rounded-lg border-2 border-purple-300 px-4 py-2 text-lg focus:border-purple-500 focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-purple-500 px-8 py-3 font-bold text-white hover:bg-purple-700"
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const dateInput = document.querySelector('input[type="date"]');
+
+      if (!dateInput) {
+        console.error('Date input not found');
+        return;
+      }
+
+      try {
+        // Load saved date on page load
+        const savedDate = localStorage.getItem('selectedDate');
+        if (savedDate) {
+          dateInput.value = savedDate;
+        }
+
+        // Save date whenever it changes
+        dateInput.addEventListener('change', function() {
+          try {
+            localStorage.setItem('selectedDate', this.value);
+          } catch (error) {
+            console.error('Failed to save date:', error);
+          }
+        });
+      } catch (error) {
+        console.error('localStorage error:', error);
+      }
+    });
+  </script>
+</body>
+</html>

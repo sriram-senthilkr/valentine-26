@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Food Selection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Safe area for iPhone notch */
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="min-h-screen bg-gradient-to-b from-purple-50 to-white p-4 pb-8">
+      <div class="mx-auto max-w-4xl">
+        <h1 class="mb-6 text-center text-3xl font-bold sm:mb-8 sm:text-4xl">
+          What food would you like to eat?
+        </h1>
+
+        <div class="grid grid-cols-2 gap-4 sm:gap-6">
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/burgers.jpeg" alt="Western" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="food" value="burgers" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Western</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/nindian.webp" alt="North Indian" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="food" value="nindian" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">North Indian</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/koreanfood.jpeg" alt="Korean" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="food" value="korean" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Korean</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/italian.jpeg" alt="Italian" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="food" value="italian" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Italian</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/ramen.webp" alt="Japanese" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="food" value="ramen" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Japanese</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/steak.jpg" alt="Steak" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="food" value="steak" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Steak</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col items-center rounded-lg bg-white p-3 shadow-md transition hover:shadow-lg">
+            <img src="food/mala.jpg" alt="Mala" class="mb-3 h-28 w-28 rounded-lg object-cover sm:h-32 sm:w-32" />
+            <label class="flex items-center gap-2">
+              <input type="checkbox" name="food" value="mala" class="h-5 w-5 accent-purple-500" />
+              <span class="text-base sm:text-lg">Mala</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center sm:mt-8">
+          <button
+            onclick="location.href='dessert.html'"
+            class="w-full rounded-lg bg-purple-500 px-6 py-3 font-bold text-white transition hover:bg-purple-700 sm:w-auto sm:px-8"
+          >
+            Continue hehehe...
+          </button>
+        </div>
+      </div>
+    </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        // Load saved food selections on page load
+        const savedFood = JSON.parse(localStorage.getItem('selectedFood') || '[]');
+        savedFood.forEach(foodValue => {
+          const checkbox = document.querySelector(`input[name="food"][value="${foodValue}"]`);
+          if (checkbox) checkbox.checked = true;
+        });
+
+        // Save food selections whenever any checkbox changes
+        document.querySelectorAll('input[name="food"]').forEach(checkbox => {
+          checkbox.addEventListener('change', function() {
+            try {
+              const selected = Array.from(document.querySelectorAll('input[name="food"]:checked'))
+                .map(cb => cb.value);
+              localStorage.setItem('selectedFood', JSON.stringify(selected));
+            } catch (error) {
+              console.error('Failed to save food selection:', error);
+            }
+          });
+        });
+      } catch (error) {
+        console.error('Food localStorage error:', error);
+      }
+    });
+  </script>
+</body>
+</html>
